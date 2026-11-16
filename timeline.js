@@ -9,7 +9,7 @@ export function createTimeline(T, curve, worlds) {
   group.position.y = -3.6;
   worlds.add(group);
   const lengths=curve.getLengths(3000);
-  const distanceAt=p=>{const f=Math.max(0,Math.min(15,p))/15*3000,i=Math.min(2999,Math.floor(f));return lengths[i]+(lengths[i+1]-lengths[i])*(f-i);};
+  const distanceAt=p=>{const f=Math.max(0,Math.min(16,p))/16*3000,i=Math.min(2999,Math.floor(f));return lengths[i]+(lengths[i+1]-lengths[i])*(f-i);};
   const uniforms = { journey: { value: 0 }, journeyDistance:{value:0}, quiet: { value: 0 } };
   const vertexShader = `
     attribute float pathDistance;
@@ -17,7 +17,7 @@ export function createTimeline(T, curve, worlds) {
     varying float distanceAlong;
     varying vec2 tubeUV;
     void main() {
-      route = uv.x * 15.0;
+      route = uv.x * 16.0;
       distanceAlong=pathDistance;
       tubeUV = uv;
       gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
@@ -58,7 +58,7 @@ export function createTimeline(T, curve, worlds) {
     });
     // Three's TubeGeometry longitudinal UV coordinate follows curve t exactly.
     const tube=new T.TubeGeometry(parametricCurve,1200,radius,6,false);
-    tube.setAttribute('pathDistance',new T.Float32BufferAttribute(Array.from({length:tube.attributes.position.count},(_,i)=>distanceAt(tube.attributes.uv.getX(i)*15)),1));
+    tube.setAttribute('pathDistance',new T.Float32BufferAttribute(Array.from({length:tube.attributes.position.count},(_,i)=>distanceAt(tube.attributes.uv.getX(i)*16)),1));
     const mesh = new T.Mesh(tube, material);
     mesh.frustumCulled = false;
     group.add(mesh);
@@ -72,8 +72,8 @@ export function createTimeline(T, curve, worlds) {
   let seed = 7419;
   const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
   for (let i = 0; i < 108; i++) {
-    const p = (i + .2 + random() * .6) / 108 * 15;
-    const pos = curve.getPoint(p / 15);
+    const p = (i + .2 + random() * .6) / 108 * 16;
+    const pos = curve.getPoint(p / 16);
     pos.x += (random() - .5) * .23;
     pos.y += (random() - .5) * .23;
     pos.z += (random() - .5) * .12;
@@ -122,7 +122,7 @@ export function createTimeline(T, curve, worlds) {
   return {
     group,
     update(progress, elapsed = 0, reduced = false) {
-      uniforms.journey.value = Math.max(0, Math.min(15, progress));
+      uniforms.journey.value = Math.max(0, Math.min(16, progress));
       uniforms.journeyDistance.value=distanceAt(progress);
       uniforms.quiet.value = reduced ? 1 : 0;
     },
@@ -154,11 +154,11 @@ export const cameraAnchors=[
 const widths=[11,10,8.5,10,11,8.7,15,9,8,12,9.3,9.6,9,11];
 const smooth=t=>t*t*t*(t*(t*6-15)+10);
 export function cameraPose(T,curve,progress,isMobile=false,aspect=isMobile?.46:1.78){
- const p=Math.max(0,Math.min(15,progress)),i=Math.min(14,Math.floor(p)),f=p-i;
+ const p=Math.max(0,Math.min(16,progress)),i=Math.min(15,Math.floor(p)),f=p-i;
  function anchor(station,phase){
-  const origin=curve.getPoint(station/15);
+  const origin=curve.getPoint(station/16);
   if(station===0)return {position:origin.clone().add(new T.Vector3(0,0,isMobile?23:15)),look:origin.clone()};
-  if(station===15)return {position:origin.clone().add(new T.Vector3(0,0,isMobile?23:19)),look:origin.clone().add(new T.Vector3(0,isMobile?2.3:0,-2))};
+  if(station>=15)return {position:origin.clone().add(new T.Vector3(0,0,isMobile?23:19)),look:origin.clone().add(new T.Vector3(0,isMobile?2.3:0,-2))};
   const j=station-1,s=cameraAnchors[j],panorama=[1,6,9,12].includes(j),right=[2,5,8,10].includes(j);
   const scale=isMobile?(j===6?.49:.65):panorama?.86:1;
   const center=origin.clone().add(new T.Vector3(isMobile?0:right?-3.5:panorama?0:3.8,isMobile?5.2:panorama?1.8:0,0));
@@ -183,5 +183,5 @@ export function cameraPose(T,curve,progress,isMobile=false,aspect=isMobile?.46:1
  const bend=f>=.28&&f<.66?Math.sin(Math.PI*t)**4:0;
  const position=a.position.clone().lerp(b.position,u);
  position.y+=bend*([3,8,11].includes(i)?1.2:.45);
- return {position,look:a.look.clone().lerp(b.look,u),origin:curve.getPoint(p/15)};
+ return {position,look:a.look.clone().lerp(b.look,u),origin:curve.getPoint(p/16)};
 }

@@ -5,7 +5,7 @@ export const chapterVisuals=[
  {file:'origins.jpg',subject:'Prayer before the Rosary',setting:'Late antique eastern Mediterranean',transition:'Approach the prayer gathering',w:11,y:.5,angle:-.05},
  {file:'annunciation.jpg',subject:'The Annunciation',setting:'Biblical Nazareth',transition:'Rise into the biblical scene',w:10,y:1,angle:.06},
  {file:'dominic.jpg',subject:'Saint Dominic',setting:'Thirteenth-century Dominican setting',transition:'A curved Dominican reveal',w:8.5,y:.3,angle:-.12},
- {file:'psalter-integrated.jpg',subject:'The Marian Psalter',setting:'Early fifteenth-century devotional practice',transition:'Prayer counters gather along the path',w:10,y:.7,angle:.10},
+ {file:'psalter-integrated.jpg',subject:'The Marian Psalter',setting:'Early fifteenth-century devotional practice',transition:'Prayer beads gather along the path',w:10,y:.7,angle:.10},
  {file:'alan.jpg',subject:'Blessed Alan and the confraternities',setting:'Late medieval community devotion',transition:'Pull back into a fellowship of prayer',w:11,y:.3,angle:-.04},
  {file:'pius-v.jpg',subject:'Pope Saint Pius V',setting:'Rome, 1569',transition:'Approach from the seal toward the pope',w:8.7,y:.5,angle:.12},
  {file:'lepanto-battle.jpg',subject:'Lepanto',setting:'Gulf of Patras, 1571',transition:'Descend toward the sea',w:15,y:.9,angle:0},

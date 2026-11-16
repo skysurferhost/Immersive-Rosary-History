@@ -39,7 +39,7 @@ export function createGlobe(T, locations=[]) {
   const earth=new T.Mesh(new T.SphereGeometry(3,80,56),new T.MeshStandardMaterial({map:texture,roughness:.72,metalness:0,emissiveMap:texture,emissive:0xffffff,emissiveIntensity:.055}));earth.name='NASA daylight surface';group.add(earth);
   const cloudMap=loader.load('./assets/earth-clouds.jpg');
   const clouds=new T.Mesh(new T.SphereGeometry(3.024,64,40),new T.MeshStandardMaterial({color:0xffffff,alphaMap:cloudMap,transparent:true,opacity:.40,depthWrite:false,roughness:1}));clouds.name='NASA Blue Marble cloud layer';group.add(clouds);
-  const atmosphere=new T.Mesh(new T.SphereGeometry(3.10,64,40),new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.BackSide,blending:T.AdditiveBlending,uniforms:{sunView:{value:new T.Vector3(-.28,.38,1).normalize()}},vertexShader:`varying vec3 n; varying vec3 v; void main(){vec4 p=modelViewMatrix*vec4(position,1.0); n=normalize(normalMatrix*normal); v=normalize(-p.xyz); gl_Position=projectionMatrix*p;}`,fragmentShader:`varying vec3 n; varying vec3 v; uniform vec3 sunView; void main(){float rim=pow(1.0-abs(dot(normalize(n),normalize(v))),3.5); float daylight=0.25+0.75*max(dot(normalize(n),sunView),0.0);gl_FragColor=vec4(0.33,0.57,0.78,rim*daylight*0.27);}`}));atmosphere.name='Subtle sunlit atmospheric limb';group.add(atmosphere);
+  const atmosphere=new T.Mesh(new T.SphereGeometry(3.10,64,40),new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.BackSide,blending:T.AdditiveBlending,uniforms:{reveal:{value:1},sunView:{value:new T.Vector3(-.28,.38,1).normalize()}},vertexShader:`varying vec3 n; varying vec3 v; void main(){vec4 p=modelViewMatrix*vec4(position,1.0); n=normalize(normalMatrix*normal); v=normalize(-p.xyz); gl_Position=projectionMatrix*p;}`,fragmentShader:`varying vec3 n; varying vec3 v; uniform vec3 sunView; uniform float reveal; void main(){float rim=pow(1.0-abs(dot(normalize(n),normalize(v))),3.5); float daylight=0.25+0.75*max(dot(normalize(n),sunView),0.0);gl_FragColor=vec4(0.33,0.57,0.78,rim*daylight*0.27*reveal);}`}));atmosphere.name='Subtle sunlit atmospheric limb';group.add(atmosphere);
   const markers=[],ink=new T.MeshBasicMaterial({color:0x121d29}),gold=new T.MeshBasicMaterial({color:0xffd384});
   for(const loc of locations){const p=geographicPoint(T,loc.lat,loc.lon),color=loc.category==='history'?0xffd384:0x9bd6ea;const marker=new T.Mesh(new T.SphereGeometry(.075,16,12),new T.MeshBasicMaterial({color}));marker.position.copy(p);marker.userData={location:loc,baseColor:color};marker.name=loc.name;group.add(marker);markers.push(marker);
    const ring=new T.Mesh(new T.TorusGeometry(.105,.025,8,28),ink);ring.position.copy(p);ring.lookAt(p.clone().multiplyScalar(2));group.add(ring);
@@ -48,5 +48,5 @@ export function createGlobe(T, locations=[]) {
   }
   group.rotation.y=-Math.PI/2;
   group.userData.clouds=clouds;
-  return {group,markers,earth,clouds};
+  return {group,markers,earth,clouds,atmosphere};
 }

@@ -2,7 +2,7 @@ export const chapters = [
   {
     "title": "Origins of the Rosary Prayer",
     "date": "Thematic prologue · Early roots to the Middle Ages",
-    "body": "Christian prayer was nourished by the Psalms and repeated invocations. Medieval prayer counters helped worshippers count Our Fathers, while Marian devotion and meditation on Christ’s life gradually shaped the Rosary.",
+    "body": "Christian prayer was nourished by the Psalms and repeated invocations. Medieval prayer beads helped worshippers count Our Fathers, while Marian devotion and meditation on Christ’s life gradually shaped the Rosary.",
     "source": "Catholic Encyclopedia · The Rosary",
     "url": "https://www.newadvent.org/cathen/13184b.htm",
     "kind": "manuscript"
@@ -16,9 +16,9 @@ export const chapters = [
     "kind": "painting"
   },
   {
-    "title": "St. Dominic and the Dominican Tradition",
+    "title": "Saint Dominic and the Dominican Tradition",
     "date": "c. 1170–1221 · Later devotional tradition",
-    "body": "Catholic tradition associates St. Dominic with receiving the Rosary from Our Lady. Dominicans became enduring guardians and promoters of this prayer, inviting the faithful to contemplate Christ with Mary.",
+    "body": "Catholic tradition associates Saint Dominic with receiving the Rosary from Our Lady. Dominicans became enduring guardians and promoters of this prayer, inviting the faithful to contemplate Christ with Mary.",
     "source": "Order of Preachers · Rosary Confraternity; Catholic Encyclopedia",
     "url": "https://www.op.org/confraternity-of-the-most-holy-rosary/",
     "kind": "dominic"
@@ -40,9 +40,9 @@ export const chapters = [
     "kind": "manuscript"
   },
   {
-    "title": "Pope St. Pius V",
+    "title": "Pope Saint Pius V",
     "date": "1569 · The traditional Rosary",
-    "body": "Consueverunt Romani Pontifices gave authoritative expression to a devotion shaped through centuries of prayer. The traditional fifteen-decade Rosary consists of 150 Hail Marys, fifteen Our Fathers, and a Glory Be after each decade, accompanied by meditation on the Joyful, Sorrowful, and Glorious Mysteries of Christ and His Blessed Mother.",
+    "body": "In 1569, Pope Saint Pius V gave authoritative expression to the Rosary, a devotion shaped through centuries of prayer. The traditional fifteen-decade Rosary consists of 150 Hail Marys, fifteen Our Fathers, and a Glory Be after each decade, accompanied by meditation on the Joyful, Sorrowful, and Glorious Mysteries of Christ and His Blessed Mother.",
     "source": "English Dominicans · The Rosary and Pius V",
     "url": "https://english.op.org/about-us/rosary/what-is-the-rosary/",
     "kind": "document"
@@ -50,7 +50,7 @@ export const chapters = [
   {
     "title": "Lepanto and Our Lady of the Rosary",
     "date": "October 7, 1571",
-    "body": "As the Holy League faced the Ottoman fleet at Lepanto, Pope St. Pius V encouraged prayer. Catholics associated the victory with Mary’s intercession. The commemoration of Our Lady of Victory became linked to the feast of the Holy Rosary.",
+    "body": "In 1571, as the Holy League faced the Ottoman fleet at Lepanto, Pope Saint Pius V called Catholics to pray the Rosary. Following the Holy League's victory on October 7, he attributed its success to the intercession of the Blessed Virgin Mary and established the feast of Our Lady of Victory in thanksgiving. Pope Gregory XIII later renamed the celebration Our Lady of the Rosary, strengthening the connection between this historic event and Rosary devotion.",
     "source": "Leo XIII · Supremi Apostolatus Officio, 3–4",
     "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_01091883_supremi-apostolatus-officio.html",
     "kind": "ship"
@@ -66,7 +66,7 @@ export const chapters = [
   {
     "title": "Pope Leo XIII",
     "date": "September 1, 1883",
-    "body": "In Supremi Apostolatus Officio, Leo XIII called Catholics to pray the Rosary together and privately, with special observances that October. His sustained promotion helped strengthen October’s association with the Rosary and brought renewed attention to its place in Catholic life.",
+    "body": "Pope Leo XIII called Catholics to pray the Rosary together and privately, with special observances that October. His sustained promotion helped strengthen October’s association with the Rosary and brought renewed attention to its place in Catholic life.",
     "source": "Leo XIII · Supremi Apostolatus Officio, 8",
     "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_01091883_supremi-apostolatus-officio.html",
     "kind": "document"
@@ -80,17 +80,17 @@ export const chapters = [
     "kind": "mary"
   },
   {
-    "title": "Pope St. Paul VI",
+    "title": "Pope Saint Paul VI",
     "date": "February 2, 1974",
-    "body": "Marialis Cultus emphasized the Rosary’s scriptural foundations and Christ-centered contemplation. A quiet rhythm gives the heart time to dwell on the mysteries. The Rosary complements the Church’s liturgy, while remaining a distinct devotional practice.",
+    "body": "Pope Saint Paul VI emphasized the Rosary’s scriptural foundations and Christ-centered contemplation. A quiet rhythm gives the heart time to dwell on the mysteries. The Rosary complements the Church’s liturgy, while remaining a distinct devotional practice.",
     "source": "Paul VI · Marialis Cultus, 42–55",
     "url": "https://www.vatican.va/content/paul-vi/en/apost_exhortations/documents/hf_p-vi_exh_19740202_marialis-cultus.html",
     "kind": "document"
   },
   {
-    "title": "Pope St. John Paul II",
+    "title": "Pope Saint John Paul II",
     "date": "October 16, 2002",
-    "body": "In Rosarium Virginis Mariae, Pope St. John Paul II proposed five Luminous Mysteries inviting us to contemplate Christ's public ministry: His Baptism in the Jordan, His first public sign at the Wedding Feast at Cana, His Proclamation of the Kingdom of God, His Transfiguration, and His Institution of the Eucharist. Explore each mystery and discover how Mary leads us to a deeper encounter with Jesus.",
+    "body": "In 2002, Pope Saint John Paul II proposed five Luminous Mysteries inviting us to contemplate Christ's public ministry: His Baptism in the Jordan, His first public sign at the Wedding Feast at Cana, His Proclamation of the Kingdom of God, His Transfiguration, and His Institution of the Eucharist. Explore each mystery and discover how Mary leads us to a deeper encounter with Jesus.",
     "source": "John Paul II · Rosarium Virginis Mariae, 19–21",
     "url": "https://www.vatican.va/content/john-paul-ii/en/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html",
     "kind": "johnpaul"
@@ -117,7 +117,7 @@ export const locations = [
     "name": "Rome & Vatican · Papal teaching",
     "lat": 41.9022,
     "lon": 12.4537,
-    "body": "Papal teaching helped define and promote the Rosary: Pope St. Pius V in 1569, Leo XIII in 1883, Paul VI in 1974, and John Paul II in 2002.",
+    "body": "Papal teaching helped define and promote the Rosary: Pope Saint Pius V in 1569, Pope Leo XIII in 1883, Pope Saint Paul VI in 1974, and Pope Saint John Paul II in 2002.",
     "url": "https://www.vatican.va/content/john-paul-ii/en/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html",
     "id": "rome",
     "country": "Vatican City / Rome, Italy",
@@ -129,7 +129,7 @@ export const locations = [
     "coordinateSource": "https://mapcarta.com/24884214",
     "chapter": 5,
     "image": "pius-v.jpg",
-    "imageAlt": "Artistic portrait of Pope St. Pius V",
+    "imageAlt": "Artistic portrait of Pope Saint Pius V",
     "references": [
       {
         "label": "John Paul II · Rosarium Virginis Mariae",
@@ -200,7 +200,7 @@ export const locations = [
     "coordinateSource": "https://mapcarta.com/Toulouse",
     "chapter": 2,
     "image": "dominic.jpg",
-    "imageAlt": "Artistic interpretation of St. Dominic",
+    "imageAlt": "Artistic interpretation of Saint Dominic",
     "references": [
       {
         "label": "Dominican Order · St. Dominic",
@@ -225,7 +225,7 @@ export const locations = [
     "name": "Gulf of Patras · Lepanto",
     "lat": 38.25,
     "lon": 21.25,
-    "body": "The Holy League defeated the Ottoman fleet in this sea region in 1571. Pope St. Pius V called for prayer, and Catholics associated the victory with Mary’s intercession. The commemoration of Our Lady of Victory led to the feast of the Holy Rosary.",
+    "body": "The Holy League defeated the Ottoman fleet in this sea region in 1571. Pope Saint Pius V called for prayer, and Catholics associated the victory with Mary’s intercession. Pope Saint Pius V established the feast of Our Lady of Victory in thanksgiving; Pope Gregory XIII later renamed it Our Lady of the Rosary.",
     "url": "https://www.vatican.va/content/leo-xiii/en/encyclicals/documents/hf_l-xiii_enc_01091883_supremi-apostolatus-officio.html",
     "id": "lepanto",
     "country": "Greece",

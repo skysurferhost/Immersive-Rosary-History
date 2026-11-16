@@ -19,7 +19,7 @@ for(const m of Object.values(mysteries)){
  for(const s of seq){assert.ok(prayers[s.key]);if(s.bead)assert.equal(s.bead.userData.prayer,s.key);illuminateBeads(r.beads,s.bead,r.beads[4]);assert.deepEqual(r.beads.map(b=>b.scale.toArray()),sizes);}
  assert.equal(buildPrayerSequence(r,m,false).length,75);
 }
-const points=[new T.Vector3()];for(let i=1;i<=15;i++)points.push(new T.Vector3(Math.sin(i*.76)*14,Math.sin(i*1.09)*8,-i*31));const curve=new T.CatmullRomCurve3(points,false,'catmullrom',.5);
+const points=[new T.Vector3()];for(let i=1;i<=16;i++)points.push(new T.Vector3(Math.sin(i*.76)*14,Math.sin(i*1.09)*8,-i*31));const curve=new T.CatmullRomCurve3(points,false,'catmullrom',.5);
 for(const [w,h] of [[1440,900],[768,1024],[390,844],[844,390]]){
  const mobile=w/h<.85;
  for(const j of [1,6,9])for(let d=0;d<=.28;d+=.01){
@@ -31,6 +31,6 @@ for(const [w,h] of [[1440,900],[768,1024],[390,844],[844,390]]){
    assert.ok(Math.abs(pt.x)<1&&Math.abs(pt.y)<1&&pt.z<1,`focal clipping ${w} ${j} ${d} ${pt.toArray()}`);
   }
  }
- for(let i=0;i<15;i++)for(const f of [.28,.66]){const p=i+f,e=1e-5,a=cameraPose(T,curve,p-e,mobile,w/h),b=cameraPose(T,curve,p+e,mobile,w/h);assert.ok(a.position.distanceTo(b.position)<.002);assert.ok(a.look.distanceTo(b.look)<.002);}
+ for(let i=0;i<16;i++)for(const f of [.28,.66]){const p=i+f,e=1e-5,a=cameraPose(T,curve,p-e,mobile,w/h),b=cameraPose(T,curve,p+e,mobile,w/h);assert.ok(a.position.distanceTo(b.position)<.002);assert.ok(a.look.distanceTo(b.look)<.002);}
 }
 console.log('PASS: PDF topology, 59 nonoverlapping beads, invariant highlight dimensions, 75 prayers across 22 stages, four mysteries, focal bounds at four viewports, reversible segment joins.');
