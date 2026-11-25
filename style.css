@@ -210,3 +210,49 @@ body[data-mode=rosary] #mode-title p{margin:20px 0}
  body[data-mode=journey] footer #progress-label{display:none}
  body[data-mode=journey] footer .scroll-hint i{display:none}
 }
+
+/* Shared language menu: hover previews it; an explicit click pins it open. */
+.language-selector{position:relative;flex:none;z-index:25}
+.utilities .language-toggle,.language-toggle{display:flex;align-items:center;gap:6px;width:auto;min-height:32px;height:auto;padding:6px 10px;border:1px solid #cfac7455;border-radius:22px;font:11px/1.3 Manrope,Arial,sans-serif;color:#eee7da;background:#071019b8;white-space:nowrap}
+.language-selector svg{width:21px;height:14px;flex:none;border-radius:1px}
+.language-code{display:none}.language-menu{position:absolute;right:0;top:100%;padding:8px 0 0;width:max-content;min-width:180px;max-width:calc(100vw - 24px);max-height:min(248px,65dvh);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;background:#0b141df5;border:1px solid #cfac7455;border-radius:8px;box-shadow:0 8px 24px #0008}
+.utilities .language-menu button,.language-menu button{display:flex;align-items:center;gap:10px;width:100%;height:auto;min-height:44px;padding:10px 14px;border:0;border-radius:0;font:12px/1.5 Manrope,Arial,sans-serif;text-align:left}
+.language-menu button[aria-checked=true]{background:#cfac7423;color:#f4d59e}.language-menu button:hover,.language-menu button:focus-visible{background:#cfac7418}.language-check{margin-left:auto;padding-left:12px}.language-in-panel{position:absolute;top:20px;left:24px}.language-in-panel .language-menu{left:0;right:auto}
+html[lang=vi] h1,html[lang=vi] h2,html[lang=vi] h3{line-height:1.15}html[lang=vi] .pill{max-width:100%;white-space:normal;text-align:center}html[lang=vi] #prayer-context{overflow-wrap:anywhere}
+@media(max-width:1100px){.language-name{display:none}.language-code{display:inline}.language-toggle{min-height:44px}.utilities{align-items:center}}
+@media(max-width:600px){.utilities{gap:5px}.utilities .language-toggle{min-height:44px;padding:6px;font-size:10px;gap:4px}.language-selector svg{width:18px;height:12px}html[lang=vi] .brand span{letter-spacing:1px}.language-menu{max-width:calc(100vw - 24px)}html[lang=vi] #intro>h1{font-size:clamp(36px,10vw,47px)}html[lang=vi] #chapter h2{font-size:30px}html[lang=vi] #chapter-body{font-size:14px}html[lang=vi] header nav button{letter-spacing:.4px;font-size:8px}html[lang=vi] #mode-title h2{font-size:21px}}
+@media(max-width:350px){.brand{gap:4px}.brand span{font-size:7px;letter-spacing:1px}.utilities{gap:3px}.utilities .language-toggle{padding:5px;font-size:9px}.utilities button{width:27px}.language-selector svg{width:16px}}
+html[lang=vi] .no-webgl[data-mode=rosary] #mode-title p:after{content:' · Không có 3D; vẫn có thể cầu nguyện theo hướng dẫn.'}
+
+/* Phone chapter 12: portrait stays above; medallions stay outside the reader. */
+#luminous-mobile{position:fixed;z-index:7;display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;left:5%;right:5%;top:43dvh;bottom:calc(88px + env(safe-area-inset-bottom));pointer-events:none}
+#luminous-mobile #luminous-medallions{position:static!important;width:100%!important;display:block;pointer-events:auto}
+#luminous-mobile .luminous-row{gap:8px;justify-content:center;padding-top:5px}
+#luminous-mobile .luminous-medallion{width:clamp(44px,12vw,56px);height:clamp(44px,12vw,56px);flex-basis:clamp(44px,12vw,56px)}
+#luminous-mobile .luminous-caption{margin:7px 0 0;line-height:1.6}
+body[data-chapter="11"] #luminous-mobile #chapter{position:static;display:flex;width:100%;max-width:none;max-height:none;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;pointer-events:auto;padding:4px 8px 14px 2px;scrollbar-width:thin}
+#luminous-mobile #luminous-detail{position:static;max-height:none;overflow:visible;padding:8px 0 8px 12px;margin:8px 0}
+#luminous-mobile #chapter h2{font-size:clamp(24px,6vw,30px);line-height:1.3}
+#luminous-mobile #chapter-date{margin:8px 0;font-size:12px}
+#luminous-mobile .art-label{margin-top:0}
+#luminous-mobile #luminous-detail strong{display:block;line-height:1.5}
+@media(max-width:900px) and (min-aspect-ratio:1/1), (max-height:520px) and (min-aspect-ratio:1/1){#luminous-mobile{left:52%;right:4%;top:calc(85px + env(safe-area-inset-top));bottom:calc(80px + env(safe-area-inset-bottom));gap:8px}#luminous-mobile .luminous-medallion{width:44px;height:44px;flex-basis:44px}#luminous-mobile .luminous-row{gap:8px}#luminous-mobile #chapter h2{font-size:24px}}
+/* In landscape, the existing portrait occupies the right-hand side. */
+@media(max-width:900px) and (min-aspect-ratio:1/1), (max-height:520px) and (min-aspect-ratio:1/1){#luminous-mobile{left:4%;right:52%}}
+#luminous-mobile #chapter:has(#luminous-detail:not([hidden])) #chapter-date,#luminous-mobile #chapter:has(#luminous-detail:not([hidden])) .art-label,#luminous-mobile #chapter:has(#luminous-detail:not([hidden])) #explore{display:none}
+#luminous-mobile #chapter:has(#luminous-detail:not([hidden])) h2{font-size:18px;line-height:1.5;color:#cfac74;margin-bottom:4px}
+
+/* Multilingual addition: keep header compact and leave Three.js geometry unmirrored. */
+.language-flag-emoji{display:inline-flex;flex:none;align-items:center;justify-content:center;width:21px;min-width:21px;height:17px;font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;font-size:17px;line-height:1}
+.language-menu{max-height:min(300px,60dvh);scrollbar-width:thin}
+.language-menu button[lang^="ar"]{direction:rtl;unicode-bidi:isolate}
+#rosary-prayer-guide{display:inline-flex;align-items:center;margin-top:12px;color:#e9c789;font-size:12px;line-height:1.5;text-decoration:underline;text-underline-offset:3px;max-width:100%;}
+html:lang(ar) #chapter,html:lang(ar) #chapter-body,html:lang(ar) #prayer,html:lang(ar) #prayer-context,html:lang(ar) #prayer-text,html:lang(ar) #luminous-detail,html:lang(ar) #map-panel{direction:rtl;text-align:right;unicode-bidi:plaintext}
+html:lang(ar) .language-menu{direction:rtl}
+html:lang(ja) #chapter,html:lang(ko) #chapter,html:lang(zh) #chapter,html:lang(my) #chapter{line-height:1.7}
+html:not(:lang(en)) #chapter h2,html:not(:lang(en)) #prayer h3{overflow-wrap:anywhere;line-height:1.45}
+@media(max-width:600px){.language-menu{max-height:min(300px,58dvh);min-width:205px;}.language-menu button{white-space:normal;line-height:1.45}}
+
+.language-flag-image{display:inline-block;flex:none;width:21px;height:14px;object-fit:contain;border-radius:1px}
+
+#prayer-translation-warning{font-size:11px!important;color:#eed3a4!important;line-height:1.5!important;margin:10px 0!important}html:lang(ar) #prayer-translation-warning{direction:rtl;text-align:right}
