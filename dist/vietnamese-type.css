@@ -1,0 +1,15 @@
+@font-face{font-family:'Rosary Noto Sans';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/noto-sans-400.woff') format('woff')}
+@font-face{font-family:'Rosary Noto Sans';font-style:normal;font-weight:500;font-display:swap;src:url('assets/fonts/noto-sans-500.woff') format('woff')}
+@font-face{font-family:'Rosary Noto Sans';font-style:normal;font-weight:600;font-display:swap;src:url('assets/fonts/noto-sans-600.woff') format('woff')}
+@font-face{font-family:'Rosary Noto Serif';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/noto-serif-400.woff') format('woff')}
+@font-face{font-family:'Rosary Noto Serif';font-style:normal;font-weight:500;font-display:swap;src:url('assets/fonts/noto-serif-500.woff') format('woff')}
+@font-face{font-family:'Rosary Noto Serif';font-style:normal;font-weight:600;font-display:swap;src:url('assets/fonts/noto-serif-600.woff') format('woff')}
+/* A complete, locally hosted Vietnamese family prevents mixed accent fallback. */
+html[lang|=vi] body,html[lang|=vi] button,html[lang|=vi] select,html[lang|=vi] input,html[lang|=vi] .language-toggle,html[lang|=vi] .language-menu button,html[lang|=vi] .eyebrow,html[lang|=vi] small,html[lang|=vi] .mystery-sources{font-family:'Rosary Noto Sans',Arial,sans-serif}
+html[lang|=vi] h1,html[lang|=vi] h2,html[lang|=vi] h3,html[lang|=vi] h4,html[lang|=vi] #chapter-body,html[lang|=vi] #prayer p,html[lang|=vi] dialog p,html[lang|=vi] .chapter-link,html[lang|=vi] #mysteries button,html[lang|=vi] #luminous-detail strong,html[lang|=vi] #luminous-detail p,html[lang|=vi] .intro-foot,html[lang|=vi] .map-date{font-family:'Rosary Noto Serif',Georgia,serif}
+html[lang|=vi] h1,html[lang|=vi] h2,html[lang|=vi] h3,html[lang|=vi] h4{line-height:1.35;letter-spacing:normal;padding-bottom:.08em}
+html[lang|=vi] #luminous-detail strong{line-height:1.55}html[lang|=vi] #luminous-detail p,html[lang|=vi] #prayer p,html[lang|=vi] dialog p{line-height:1.75}
+html[lang|=vi] .pill,html[lang|=vi] .luminous-caption,html[lang|=vi] .language-toggle,html[lang|=vi] .language-menu button{line-height:1.6;letter-spacing:.03em}
+html[lang|=vi] #intro h1{font-size:clamp(42px,5.4vw,92px)}
+@media(max-width:600px){html[lang|=vi] #intro h1{font-size:clamp(30px,8.5vw,40px)}html[lang|=vi] #chapter h2{font-size:28px}}
+@media(max-height:520px){html[lang|=vi] #intro h1{font-size:clamp(26px,4.2vw,42px)}}

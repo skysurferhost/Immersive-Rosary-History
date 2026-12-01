@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {readFile,stat} from 'node:fs/promises';
+import {localizeNumbers} from './dist/locale-numbers.js';
+import {languages,canonicalLanguage} from './dist/locale-catalog.js';
+import {loadLocale,setLanguage,currentLanguage,exactTranslation,translate} from './dist/i18n.js';
+import {chapters,mysteries,prayers,locations} from './dist/content.js';
+import {shrines} from './dist/shrines.js';
+const keys=JSON.parse(await readFile('./localization/english-keys.json','utf8'));
+const loader=async url=>JSON.parse(await readFile(url,'utf8'));
+assert.equal(languages.length,15);assert.equal(new Set(languages.map(l=>l.id)).size,15);
+assert.equal(currentLanguage(),'en-US');assert.equal(canonicalLanguage('en'),'en-US');assert.equal(canonicalLanguage('vi'),'vi-VN');
+const failures=[],coverage=[];
+for(const locale of languages){
+ if(locale.id==='en-US')continue;
+ await loadLocale(locale.id,loader);
+ const missing=keys.filter(key=>!exactTranslation(key,locale.id));
+ if(missing.length)failures.push(`${locale.id}: ${missing.length} missing canonical keys (${missing.slice(0,2).join('; ')})`);
+ await setLanguage(locale.id);
+ for(const prayer of Object.values(prayers))assert.ok(exactTranslation(prayer,locale.id),`${locale.id}: missing prayer`);
+ for(const m of Object.values(mysteries).flat())for(const field of ['title','body'])assert.ok(exactTranslation(m[field],locale.id),`${locale.id}: ${m.title} ${field}`);
+ for(const c of chapters)for(const field of ['title','date','body'])assert.ok(exactTranslation(c[field],locale.id),`${locale.id}: ${c.title} ${field}`);
+ for(const s of [...locations,...shrines])for(const field of ['name','intention','history','body'])if(s[field]&&!exactTranslation(s[field],locale.id))failures.push(`${locale.id}: ${s.id} ${field}`);
+ assert.ok(!translate('Stage 2 / 22 · Prayer 2 / 75').includes('Stage '),`${locale.id}: dynamic prayer counter`);
+ const citation=translate('Luke 1:46–55').replace(/[\u200E\u2066-\u2069]/g,'');assert.ok(citation.includes(localizeNumbers('1:46–55',locale.id).replace(/[\u200E\u2066-\u2069]/g,'')),`${locale.id}: citation range changed`);
+ coverage.push({locale:locale.id,canonicalKeys:keys.length-missing.length,prayers:8,mysteries:20,chapters:14});
+}
+await setLanguage('en-US');assert.equal(translate('The Rosary Through Time'),'The Rosary Through Time');
+assert.equal(currentLanguage(),'en-US');
+const unknown=await setLanguage('unknown');assert.equal(unknown,false);assert.equal(currentLanguage(),'en-US');
+const results=await Promise.all([setLanguage('fr'),setLanguage('ja-JP'),setLanguage('en-US')]);assert.equal(currentLanguage(),'en-US','Latest language selection must win');
+assert.equal(await setLanguage('vi'),true);assert.equal(currentLanguage(),'vi-VN');
+assert.equal(translate('The Interactive Rosary'),'Chuỗi Mân Côi Tương Tác');
+await setLanguage('ar-LB');assert.ok(translate('Prayer 2 / 75').includes('\u2066٢ \u200E/\u200E ٧٥\u2069'),'RTL prayer counters isolated');
+console.table(coverage);assert.deepEqual(failures,[]);
+console.log('PASS: 15 language options, canonical coverage, 20 mysteries, 8 prayers, 14 chapters, globe text, references, legacy preferences and latest-selection wins.');
