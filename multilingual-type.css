@@ -61,3 +61,6 @@ html[lang|=ar] #prayer p{font-size:17px}
 #panel:has(.mystery-panel) #panel-content{clear:both;padding-top:16px}
 /* Utility symbols use the English glyph metrics, independent of text locale. */
 html .utilities > button:is(#sound,#fullscreen,[data-action="settings"]){font-family:Manrope,Arial,sans-serif;line-height:normal}
+
+/* Preserve the three paragraphs in the expanded Fatima history. */
+.fatima-description{white-space:pre-line}

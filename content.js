@@ -74,7 +74,7 @@ export const chapters = [
   {
     "title": "Our Lady of Fátima",
     "date": "1917 · Portugal",
-    "body": "The Sanctuary of Our Lady of Fátima, located at Cova da Iria in Portugal, commemorates the reported apparitions of the Blessed Virgin Mary to Lúcia dos Santos, Francisco Marto, and Jacinta Marto in 1917. Their accounts are documented through Sister Lúcia's memoirs, early interviews, and historical records preserved and published by the sanctuary. The messages emphasized daily Rosary prayer, conversion, and peace.",
+    "body": "The Sanctuary of Our Lady of Fátima, located at Cova da Iria in Portugal, commemorates the reported apparitions of the Blessed Virgin Mary to Lúcia dos Santos, Francisco Marto, and Jacinta Marto in 1917.\n\nThe messages emphasized daily Rosary prayer, conversion, and peace. According to Sister Lúcia's account, during the apparition of July 13, 1917, Our Lady taught the children a short prayer asking Jesus for forgiveness and mercy for souls, to be recited after each Rosary mystery.\n\nKnown today as the Fatima Prayer, it became a widely practiced addition to the Rosary, commonly prayed after the Glory Be at the end of each decade.",
     "source": "Shrine of Fátima · Apparition narratives",
     "url": "https://www.fatima.pt/en/pages/narrative-of-the-apparitions-",
     "kind": "mary"
@@ -250,7 +250,7 @@ export const locations = [
     "name": "Cova da Iria · Fátima",
     "lat": 39.63166,
     "lon": -8.67332,
-    "body": "In 1917, Lúcia, Francisco and Jacinta reported Marian apparitions at Cova da Iria. Their accounts describe a call to daily Rosary prayer, conversion and peace.",
+    "body": "The Sanctuary of Our Lady of Fátima, located at Cova da Iria in Portugal, commemorates the reported apparitions of the Blessed Virgin Mary to Lúcia dos Santos, Francisco Marto, and Jacinta Marto in 1917.\n\nThe messages emphasized daily Rosary prayer, conversion, and peace. According to Sister Lúcia's account, during the apparition of July 13, 1917, Our Lady taught the children a short prayer asking Jesus for forgiveness and mercy for souls, to be recited after each Rosary mystery.\n\nKnown today as the Fatima Prayer, it became a widely practiced addition to the Rosary, commonly prayed after the Glory Be at the end of each decade.",
     "url": "https://www.fatima.pt/en/pages/narrative-of-the-apparitions-",
     "id": "fatima",
     "country": "Portugal",

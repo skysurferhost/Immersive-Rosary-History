@@ -530,7 +530,7 @@ export const shrines = [
       }
     ],
     "chapter": 12,
-    "history": "The shrine at Cova da Iria preserves the accounts of Lúcia dos Santos, Francisco Marto and Jacinta Marto, who reported Marian apparitions in 1917 calling for daily Rosary prayer and peace.",
+    "history": "The Sanctuary of Our Lady of Fátima, located at Cova da Iria in Portugal, commemorates the reported apparitions of the Blessed Virgin Mary to Lúcia dos Santos, Francisco Marto, and Jacinta Marto in 1917.\n\nThe messages emphasized daily Rosary prayer, conversion, and peace. According to Sister Lúcia's account, during the apparition of July 13, 1917, Our Lady taught the children a short prayer asking Jesus for forgiveness and mercy for souls, to be recited after each Rosary mystery.\n\nKnown today as the Fatima Prayer, it became a widely practiced addition to the Rosary, commonly prayed after the Glory Be at the end of each decade.",
     "historySource": "https://www.fatima.pt/en/pages/narrative-of-the-apparitions-",
     "photo": "shrine-fatima-photo.jpg",
     "photoAlt": "Basilica of Our Lady of the Rosary at Fátima, viewed from the side through trees",
