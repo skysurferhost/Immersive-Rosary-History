@@ -241,3 +241,32 @@ body[data-chapter="11"] #luminous-mobile #chapter{position:static;display:flex;w
 @media(max-width:900px) and (min-aspect-ratio:1/1), (max-height:520px) and (min-aspect-ratio:1/1){#luminous-mobile{left:4%;right:52%}}
 #luminous-mobile #chapter:has(#luminous-detail:not([hidden])) #chapter-date,#luminous-mobile #chapter:has(#luminous-detail:not([hidden])) .art-label,#luminous-mobile #chapter:has(#luminous-detail:not([hidden])) #explore{display:none}
 #luminous-mobile #chapter:has(#luminous-detail:not([hidden])) h2{font-size:18px;line-height:1.5;color:#cfac74;margin-bottom:4px}
+
+/* Mobile prayer instructions: 288px is 17.6% above the former 245px card.
+   Content may grow within the viewport; one scroll surface keeps every line reachable. */
+@media(max-width:600px),(max-width:1000px) and (max-height:520px){
+ body[data-mode=rosary] #prayer{
+  --prayer-room:min(360px,calc(100dvh - 280px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+  --prayer-padding:18px;
+  height:auto;min-height:min(288px,var(--prayer-room));max-height:var(--prayer-room);
+  padding-block:var(--prayer-padding);bottom:calc(53px + env(safe-area-inset-bottom));
+  right:max(3%,env(safe-area-inset-right));overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain;touch-action:pan-y;justify-content:safe center;
+ }
+ body[data-mode=rosary] #prayer>*{flex-shrink:0;min-width:0;overflow-wrap:anywhere}
+ body[data-mode=rosary] #prayer #prayer-text{
+  min-height:0;overflow:visible;margin-block:12px!important;padding-block:2px;
+ }
+ body[data-mode=rosary] #prayer #prayer-context{max-height:none;overflow:visible}
+ body[data-mode=rosary] #prayer .row{
+  position:sticky;bottom:calc(-1 * var(--prayer-padding));padding-block:8px;
+  margin-top:auto;flex-wrap:wrap;gap:4px 8px;justify-content:space-between;
+ }
+ body[data-mode=rosary] #prayer .row button{max-width:100%;white-space:normal}
+}
+@media(min-width:601px) and (max-width:1000px) and (max-height:520px){
+ body[data-mode=rosary] #prayer{
+  --prayer-room:calc(100dvh - 93px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  top:auto;bottom:calc(15px + env(safe-area-inset-bottom));
+ }
+}
