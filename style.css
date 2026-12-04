@@ -270,3 +270,20 @@ body[data-chapter="11"] #luminous-mobile #chapter{position:static;display:flex;w
   top:auto;bottom:calc(15px + env(safe-area-inset-bottom));
  }
 }
+
+/* Keep the two phone columns aligned without adding a panel around the Mysteries. */
+@media(max-width:600px){
+ body[data-mode=rosary] #rosary-tools{
+  top:auto;bottom:calc(53px + env(safe-area-inset-bottom));
+  height:var(--mobile-prayer-height,288px);max-height:none;
+  display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;
+  touch-action:pan-y;overscroll-behavior:contain;
+ }
+ body[data-mode=rosary] #rosary-tools>*{flex-shrink:0;min-width:0;overflow-wrap:anywhere}
+ body[data-mode=rosary] #rosary-tools select{max-width:100%}
+ body[data-mode=rosary] #rosary-tools>button{align-self:flex-start}
+ body[data-mode=rosary] #rosary-tools #mysteries{
+  flex:1 0 60px;min-height:60px;max-height:none;
+  overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;
+ }
+}

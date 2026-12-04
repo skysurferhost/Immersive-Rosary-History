@@ -85,3 +85,12 @@ Expanded the Our Lady of Fátima history in all fifteen locale versions. The app
 - English at 430×932 measured 245px before and 288px after, with the same 18px gap above bottom navigation. At 1280×800, both old and new styles measured the same 270.484375px card height, 200px top offset and 25px padding. Desktop CSS stays outside the new media queries.
 - Multilingual coverage, JavaScript syntax, Rosary topology and prayer-sequence checks passed. Only mobile card styles and the card-scroll reset changed in the running application. No scene, model, camera, globe, translation or prayer data was edited.
 - Verification limit: browser checks used responsive frames, not physical phones. The available browser reported 3D graphics unavailable; actual GPU rendering, pinch/rotation, physical-phone swiping and nonzero device safe-area insets were not tested. Existing gesture handlers were unchanged; the prayer card retains native vertical scrolling through scoped touch-action:pan-y.
+
+## Mobile Mystery-column alignment — December 3, 2026
+
+- On phone layouts up to 600px wide, the left Mystery controls and list now match the prayer card's actual rendered height and bottom safe-area offset. A ResizeObserver follows prayer changes, translations, font loading and viewport resizing; no per-frame measurements were added.
+- The additional height belongs to the scrollable Mystery list. Existing typography and transparent appearance remain; no decorative container was added. Long select labels stay within the column, and Reset view retains its original alignment.
+- The right prayer card, desktop and wider landscape layouts, language strings, Three.js scenes and prayer progression are unchanged.
+- Browser verification: all 15 languages at 360×780 aligned at both edges with no horizontal overflow; also inspected 430×780, long Arabic and Burmese prayers at 320×568, and preserved layouts at 844×390 and 1280×800. English list scrolling reached the last entries, Previous/Next worked, and manual Mystery selection plus daily restoration worked without resetting prayer progress.
+- Automated checks: JavaScript syntax, multilingual validation, precision validation (59 beads, 75 prayers, 22 stages), and whitespace checks passed.
+- Limits: responsive browser viewports, not a physical phone. WebGL was unavailable in this browser, so 3D rendering and physical touch/pinch gestures were not retested. Wider landscape retains its existing layout because the heading occupies the left column above the controls.

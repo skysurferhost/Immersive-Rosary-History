@@ -48,6 +48,13 @@ function loadEarthDetail(){if(!renderer||earthDetailLoading)return;earthDetailLo
 function changeGlobeZoom(delta){zoom=globeZoom(zoom,delta,earthMinZoom);lastInteraction=performance.now();canvas.dataset.zoom=zoom.toFixed(2);}
 const mapUI=createMapUI({history:locations,shrines},{hasRenderer:!!renderer,changeDataset(items){globeControl.setLocations(items);},select(l){globeControl.select(l);zoom=Math.min(zoom,8);lastInteraction=performance.now();canvas.dataset.destination=l.id;},focus(l){globeControl.select(l);zoom=Math.max(earthMinZoom,4.8);lastInteraction=performance.now();},overview(){globeControl.overview(true);zoom=12;lastInteraction=performance.now();canvas.dataset.destination='overview';},zoom(d){changeGlobeZoom(d*.22);},chapter(i){goto(i+1);}});
 function showLocations(){mapUI.show();}
+// Match the mobile Mystery column to the prayer card as prayers, fonts and languages change.
+// Observe only the card: resizing the Mystery list cannot feed back into its height.
+const prayerColumnObserver=new ResizeObserver(()=>{
+ const height=$('#prayer').getBoundingClientRect().height;
+ if(height>0)$('#rosary-tools').style.setProperty('--mobile-prayer-height',`${height}px`);
+});
+prayerColumnObserver.observe($('#prayer'));
 function viewport(){if(mode==='globe')return mapUI.rect();if(mode==='rosary'){if(innerWidth>=601){const tools=$('#rosary-tools'),top=Math.ceil(Math.max(innerHeight>520?innerHeight*.53:165,$('#mode-title').getBoundingClientRect().bottom+16))+'px';if(tools.style.top!==top){tools.style.top=top;tools.style.maxHeight=`calc(100dvh - ${top} - 52px)`;}}else{$('#rosary-tools').style.removeProperty('top');$('#rosary-tools').style.removeProperty('max-height');}if(innerWidth<601){const top=$('#mode-title').getBoundingClientRect().bottom+12,bottom=Math.min($('#rosary-tools').getBoundingClientRect().top,$('#prayer').getBoundingClientRect().top)-12;return {left:0,top,width:innerWidth,height:Math.max(100,bottom-top)};}return {left:innerWidth*.30,top:110,width:innerWidth*.40,height:Math.max(120,innerHeight-160)};}return {left:0,top:0,width:innerWidth,height:innerHeight};}
 const names={signCross:'Sign of the Cross',creed:"Apostles’ Creed",ourFather:'Our Father',hailMary:'Hail Mary',gloryBe:'Glory Be',fatima:'Fatima Prayer',hailHolyQueen:'Hail, Holy Queen',closing:'Final Prayer'};
 let sequence=[],hovered=null;
