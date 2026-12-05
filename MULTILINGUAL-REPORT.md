@@ -94,3 +94,18 @@ Expanded the Our Lady of Fátima history in all fifteen locale versions. The app
 - Browser verification: all 15 languages at 360×780 aligned at both edges with no horizontal overflow; also inspected 430×780, long Arabic and Burmese prayers at 320×568, and preserved layouts at 844×390 and 1280×800. English list scrolling reached the last entries, Previous/Next worked, and manual Mystery selection plus daily restoration worked without resetting prayer progress.
 - Automated checks: JavaScript syntax, multilingual validation, precision validation (59 beads, 75 prayers, 22 stages), and whitespace checks passed.
 - Limits: responsive browser viewports, not a physical phone. WebGL was unavailable in this browser, so 3D rendering and physical touch/pinch gestures were not retested. Wider landscape retains its existing layout because the heading occupies the left column above the controls.
+
+## Stable prayer-area heights — December 4, 2026
+
+- The supplied recording showed the auto-height prayer card growing with longer prayers, with the Mystery column following it and changing the Rosary viewport. Replaced content-driven sizing and its ResizeObserver with shared viewport-based CSS sizing. Phone columns remain aligned and equal in height; long content scrolls inside them.
+- Desktop columns now reserve equal heights based on the available space below the existing left-side heading. Existing desktop positions remain. Both keep their heights throughout prayer progression. Short landscape layouts retain their existing positions and stable available heights.
+- Phone height is 360px where space permits, reduced responsively on shorter viewports (288px at 320×568). Height responds to actual viewport/orientation changes, not prayer length. Text, translations, prayer sequence and Three.js models are unchanged.
+- Browser checks: prayers 1–26 at 430×880 stayed at 360px on both sides; prayers 26–75 at 1280×800 stayed at 249px on both sides. All 15 languages at 360×780 stayed aligned at 360px without horizontal overflow. Arabic long prayers at 320×568 stayed at 288px. Arabic landscape prayers at 844×390 retained stable 297px right and 111px left areas; desktop Arabic areas matched at 300px. Scrollable overflow remains available for long prayers.
+- Verification is through responsive browser viewports, not a physical phone. WebGL was unavailable, so 3D rendering and physical touch gestures were not verified. No model, camera, bead-count or prayer-sequence changes were made.
+
+## Slightly shorter phone information areas — December 4, 2026
+
+- Reduced the shared phone-column height by 10%, from a 360px maximum to 324px, freeing 36px for the existing Rosary viewport. Shorter screens receive the same proportional reduction. Both columns remain equal and stable across prayer changes; long text scrolls internally.
+- One shared CSS rule applies across all languages at widths up to 600px. Desktop and wider landscape rules, typography, text, interactions and 3D code are unchanged.
+- Browser verification with short and long Arabic prayers: 430×780 columns stayed at 324px; 320×568 columns measured 259.19px (previously 288px). Wider landscape 844×390 and desktop 1280×800 retained their prior dimensions. Long prayer overflow remained scrollable.
+- Checks used responsive browser viewports; physical-phone gestures and WebGL rendering were not verified.

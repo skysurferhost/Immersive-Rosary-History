@@ -242,13 +242,16 @@ body[data-chapter="11"] #luminous-mobile #chapter{position:static;display:flex;w
 #luminous-mobile #chapter:has(#luminous-detail:not([hidden])) #chapter-date,#luminous-mobile #chapter:has(#luminous-detail:not([hidden])) .art-label,#luminous-mobile #chapter:has(#luminous-detail:not([hidden])) #explore{display:none}
 #luminous-mobile #chapter:has(#luminous-detail:not([hidden])) h2{font-size:18px;line-height:1.5;color:#cfac74;margin-bottom:4px}
 
-/* Mobile prayer instructions: 288px is 17.6% above the former 245px card.
-   Content may grow within the viewport; one scroll surface keeps every line reachable. */
+/* Reserve one viewport-sized area throughout prayer progression and language changes.
+   Long prayers scroll inside it instead of changing the Rosary's available space. */
 @media(max-width:600px),(max-width:1000px) and (max-height:520px){
+ body[data-mode=rosary]{
+  --rosary-panel-height:min(360px,calc(100dvh - 280px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+ }
  body[data-mode=rosary] #prayer{
-  --prayer-room:min(360px,calc(100dvh - 280px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+  --prayer-room:var(--rosary-panel-height);
   --prayer-padding:18px;
-  height:auto;min-height:min(288px,var(--prayer-room));max-height:var(--prayer-room);
+  height:var(--prayer-room);min-height:0;max-height:var(--prayer-room);
   padding-block:var(--prayer-padding);bottom:calc(53px + env(safe-area-inset-bottom));
   right:max(3%,env(safe-area-inset-right));overflow-y:auto;overflow-x:hidden;
   overscroll-behavior:contain;touch-action:pan-y;justify-content:safe center;
@@ -273,9 +276,11 @@ body[data-chapter="11"] #luminous-mobile #chapter{position:static;display:flex;w
 
 /* Keep the two phone columns aligned without adding a panel around the Mysteries. */
 @media(max-width:600px){
+ /* Reserve 10% less panel space on phones so the Rosary viewport can grow. */
+ body[data-mode=rosary]{--rosary-panel-height:min(324px,calc((100dvh - 280px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .9))}
  body[data-mode=rosary] #rosary-tools{
   top:auto;bottom:calc(53px + env(safe-area-inset-bottom));
-  height:var(--mobile-prayer-height,288px);max-height:none;
+  height:var(--rosary-panel-height);max-height:none;
   display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;
   touch-action:pan-y;overscroll-behavior:contain;
  }
@@ -286,4 +291,18 @@ body[data-chapter="11"] #luminous-mobile #chapter{position:static;display:flex;w
   flex:1 0 60px;min-height:60px;max-height:none;
   overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;
  }
+}
+
+/* Desktop columns reserve equal space; prayer length cannot move their edges. */
+@media(min-width:601px) and (min-height:521px){
+ body[data-mode=rosary]{--rosary-panel-height:min(360px,calc(100dvh - var(--rosary-tools-top,53dvh) - 52px))}
+ body[data-mode=rosary] #rosary-tools,body[data-mode=rosary] #prayer{height:var(--rosary-panel-height);min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+ body[data-mode=rosary] #prayer>*{flex-shrink:0;min-width:0;overflow-wrap:anywhere}
+ body[data-mode=rosary] #prayer #prayer-text{overflow:visible;min-height:0}
+ body[data-mode=rosary] #prayer .row{position:sticky;bottom:-25px;margin-top:auto;padding-block:8px;flex-wrap:wrap;gap:4px 8px}
+ body[data-mode=rosary] #prayer .row button{max-width:100%;white-space:normal}
+}
+/* Short landscape screens retain their existing positions with a stable left height. */
+@media(min-width:601px) and (max-height:520px){
+ body[data-mode=rosary] #rosary-tools{height:calc(100dvh - var(--rosary-tools-top,165px) - 52px)}
 }
